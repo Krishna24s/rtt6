@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<link href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap' rel='stylesheet'>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Road To Trips Global LLP — Explore The World</title>
+<meta content="Road To Trips Global LLP — curated tour packages across India and abroad" name="description"/>
+<style>
+    
+    
+    
+    :root{
+      --accent:#ff6b35;
+      --dark:#0b1a2b;
+      --muted:#6b7280;
+      --card: rgba(255,255,255,0.95);
+      font-family: 'Inter', sans-serif;
+    }
+    body{
+      margin:0;
+      background:#ffffff;
+      color:#0f172a;
+      line-height:1.5;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight:600;
+      color: var(--dark);
+    }
+    a{color:inherit;text-decoration:none}
+    /* Navbar */
+    .nav{
+      position:fixed;
+      top:0;left:0;right:0;
+      background:transparent;
+      transition:background 0.3s ease;
+      z-index:40;
+    }
+    .nav.scrolled{
+      background:var(--dark);
+    }
+    .nav .container{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 22px;
+      max-width:1200px;margin:0 auto;
+    }
+    .brand{display:flex;align-items:center;gap:12px;color:white;font-weight:700}
+    .nav-links a{color:white;padding:8px 12px;border-radius:8px;transition:background 0.3s}
+    .nav-links a:hover{background:rgba(255,255,255,0.1)}
+    .btn{
+      background:var(--accent);
+      color:white;
+      padding:10px 18px;
+      border-radius:30px;
+      font-weight:600;
+      border:none;
+      transition: all 0.3s ease;
+    }
+    .btn:hover{
+      background:#ff865b;
+    }
+    /* Hero */
+    .hero{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      text-align:center;
+      color:white;
+    }
+    .hero .bg{
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      z-index:-1;
+    }
+    .hero h1{
+      font-size:48px;
+      margin-bottom:20px;
+    }
+    /* Sections */
+    .section{
+      max-width:1200px;
+      margin:0 auto;
+      padding:60px 20px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+    }
+    .card{
+      border-radius:12px;
+      overflow:hidden;
+      position:relative;
+      height:260px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:18px;
+      background-size:cover;
+      background-position:center;
+      color:white;
+      transition:transform 0.3s ease;
+    }
+    .card:hover{
+      transform:scale(1.03);
+    }
+    /* Footer */
+    footer{
+      background:var(--dark);
+      color:#cfe7ff;
+      padding:28px 20px;
+      margin-top:40px;
+    }
+
+    body{
+      margin:0;
+      background:#fff7f4;
+      color:var(--dark);
+      line-height:1.5;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+    }
+    a{color:inherit;text-decoration:none}
+    .btn{
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#fff;
+      padding:10px 14px;
+      border-radius:20px;
+      font-weight:600;
+      border: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .btn:hover{
+      opacity:0.85;
+    }
+    .card, .search-card, .modal-card{
+      background: var(--card);
+      border-radius:20px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.06);
+      color: var(--dark);
+    }
+    .nav{
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), transparent);
+      backdrop-filter:blur(6px);
+    }
+    .hero .bg{
+      background-image:linear-gradient(180deg, rgba(255,247,244,0.6), rgba(255,247,244,0.85)), url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+    footer{
+      background: var(--accent);
+      color:#fff;
+    }
+
+    body{
+      margin:0;
+      background:#0c0f16;
+      color:#f5f5f5;
+      line-height:1.5;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--accent);
+    }
+    a{color:inherit;text-decoration:none}
+    .btn{
+      background:var(--accent);
+      color:#0c0f16;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      border: 1px solid var(--accent);
+      transition: all 0.3s ease;
+    }
+    .btn:hover{
+      background:transparent;
+      color:var(--accent);
+    }
+    .card, .search-card, .modal-card{
+      background: var(--card);
+      color: #f5f5f5;
+    }
+    .nav{
+      background:linear-gradient(180deg, rgba(12,15,22,0.95), transparent);
+      backdrop-filter:blur(6px);
+    }
+    .hero .bg{
+      background-image:linear-gradient(180deg, rgba(12,15,22,0.5), rgba(12,15,22,0.85)), url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&w=1600&auto=format&fit=crop');
+    }
+    footer{
+      background:#000000;
+      color:#c0c0c0;
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7fafc;color:#0f172a;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+
+    /* NAV */
+    .nav{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg, rgba(11,26,43,0.85), transparent);backdrop-filter:blur(6px);z-index:40}
+    .nav .container{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1200px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:12px;color:white;font-weight:700}
+    .brand .logo{width:42px;height:42px;border-radius:8px;overflow:hidden;display:inline-block}
+    .brand img{width:100%;height:100%;object-fit:cover}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:#e6eef8;padding:8px 12px;border-radius:8px}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;font-weight:600}
+    .hamburger{display:none;background:transparent;border:0;color:white;font-size:22px}
+
+    /* HERO */
+    .hero{min-height:78vh;display:grid;align-items:center;position:relative;padding-top:80px}
+    .hero .bg{position:absolute;inset:0;background-image:linear-gradient(180deg, rgba(11,26,43,0.25), rgba(11,26,43,0.6)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a1a4f6a9f1a4f7b2f6f7b3f5f6f7f6');background-size:cover;background-position:center;filter:contrast(1.02);z-index:0}
+    .hero .container{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1fr 360px;gap:28px}
+    .hero h1{font-size:36px;color:white;margin:0 0 10px}
+    .hero p{color: #e6eef8;margin:0 0 18px}
+    .search-card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.12)}
+    .search-row{display:flex;gap:8px}
+    .search-row input, .search-row select{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8}
+
+    /* DESTINATIONS */
+    .section{max-width:1200px;margin:40px auto;padding:0 20px}
+    .section h2{font-size:22px;margin:0 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{border-radius:12px;overflow:hidden;position:relative;color:white;height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background-size:cover;background-position:center}
+    .card .tag{background:rgba(0,0,0,0.45);padding:6px 8px;border-radius:8px;font-weight:700}
+    .card .price{background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:8px;margin-top:8px}
+
+    /* ITINERARIES */
+    .itinerary{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .it-item{background:white;border-radius:12px;padding:16px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+
+    /* FOOTER */
+    footer{background:#071126;color:#cfe7ff;padding:28px 20px;margin-top:40px}
+    .footer-grid{max-width:1200px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:80;visibility:hidden;opacity:0;transition:all .18s}
+    .modal.show{visibility:visible;opacity:1}
+    .modal-card{background:white;border-radius:12px;padding:20px;width:92%;max-width:540px}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero .container{grid-template-columns:1fr;}
+      .hamburger{display:inline-block}
+      .nav-links{display:none}
+    }
+
+  </style>
+<style>
+/* Itinerary Modal Styles */
+.itinerary-modal .modal-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    width: 92%;
+    max-width: 540px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    animation: fadeInUp 0.25s ease;
+}
+.itinerary-modal h3 {
+    margin-top: 0;
+    font-size: 20px;
+    color: var(--dark);
+}
+.itinerary-modal ul {
+    padding-left: 20px;
+    margin-top: 10px;
+    color: var(--muted);
+}
+.itinerary-modal li {
+    margin-bottom: 6px;
+}
+.closeModal {
+    float: right;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+@keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+<style>
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  visibility:hidden;
+  opacity:0;
+  transition:all 0.2s ease;
+}
+.modal.show{
+  visibility:visible;
+  opacity:1;
+}
+.modal-card{
+  border-radius:12px;
+  padding:20px;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+<nav class="nav">
+<div class="container">
+<div class="brand">
+<span class="logo"><img alt="logo" src="C:\Users\ks340\OneDrive\Desktop\rtt logo.jpg"/></span>
+<div>
+<div>Road To Trips</div>
+<small style="font-weight:500;color:#cfe7ff">Global LLP</small>
+</div>
+</div>
+<div class="nav-links">
+<a href="#dest">Destinations</a>
+<a href="itineraries_classy.html">Itineraries</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<button class="btn" id="openBook">Book Now</button>
+</div>
+<button class="hamburger" id="menuBtn">☰</button>
+</div>
+</nav>
+<header class="hero">
+<div aria-hidden="true" class="bg"></div>
+<div class="container">
+<div>
+<h1>Explore the world with Road To Trips</h1>
+<p>Curated packages to Thailand, Dubai, Bali, Maldives, Malaysia and the best of India — travel safe, travel smart.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn" href="#dest">See Destinations</a>
+<a class="btn" style="background:transparent;color:white;border:1px solid rgba(255,255,255,0.18)">Call: +91 96256 61890</a>
+</div>
+</div>
+<aside aria-label="quick book" class="search-card">
+<form id="quickForm">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+<strong>Get a quick quote</strong>
+<small style="color:var(--muted)">Instant estimate</small>
+</div>
+<div class="search-row" style="margin-bottom:8px">
+<select name="destination" required="">
+<option value="kashmir">Kashmir</option>
+<option value="leh">Leh</option>
+<option value="goa">Goa</option>
+<option value="himachal">Himachal</option>
+<option value="dubai">Dubai</option>
+<option value="thailand">Thailand</option>
+<option value="bali">Bali</option>
+</select>
+<input min="1" name="days" placeholder="Days" required="" type="number"/>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<input name="name" placeholder="Full name" required="" style="flex:1" type="text"/>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+<input name="phone" placeholder="Phone" required="" style="flex:1" type="tel"/>
+</div>
+<div style="display:flex;gap:8px">
+<button class="btn" style="flex:1" type="submit">Estimate Price</button>
+</div>
+<div id="quoteResult" style="margin-top:10px;color:var(--muted);font-weight:700"></div>
+</form>
+</aside>
+</div>
+</header>
+<main>
+<section class="section" id="dest">
+<h2>Popular Destinations</h2>
+<p style="color:var(--muted);margin-top:6px">Handpicked packages with flights, hotels and transfers.</p>
+<div class="grid" style="margin-top:16px">
+<article class="card" style="background-image:url('https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8a2FzaG1pcnxlbnwwfHwwfHx8MA%3D%3D')">
+<div class="tag">Kashmir</div>
+<div class="price">From ₹15,999 / person</div>
+<a class="btn open-itinerary" data-dest="Kashmir" href="#itinerary-kashmir">View Itinerary</a></article>
+<article class="card" style="background-image:url('https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8TGVofGVufDB8fDB8fHww')">
+<div class="tag">Leh</div>
+<div class="price">From ₹17,999 / person</div>
+<a class="btn open-itinerary" data-dest="Leh" href="#itinerary-leh">View Itinerary</a></article>
+<article class="card" style="background-image:url('https://plus.unsplash.com/premium_photo-1697729733902-f8c92710db07?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8SGltYWNoYWx8ZW58MHx8MHx8fDA%3D')">
+<div class="tag">Himachal</div>
+<div class="price">From ₹11,999 / person</div>
+<a class="btn open-itinerary" data-dest="Himachal" href="#itinerary-himachal">View Itinerary</a></article>
+<article class="card" style="background-image:url('https://images.unsplash.com/flagged/photo-1559717865-a99cac1c95d8?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8RHViYWl8ZW58MHx8MHx8fDA%3D')">
+<div class="tag">Dubai</div>
+<div class="price">From ₹29,999 / person</div>
+<a class="btn open-itinerary" data-dest="Dubai" href="#itinerary-dubai">View Itinerary</a></article>
+<article class="card" style="background-image:url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHRoYWlsYW5kfGVufDB8fDB8fHww')">
+<div class="tag">Thailand</div>
+<div class="price">From ₹29,999 / person</div>
+<a class="btn open-itinerary" data-dest="Thailand" href="#itinerary-thailand">View Itinerary</a></article>
+<article class="card" style="background-image:url('https://plus.unsplash.com/premium_photo-1677829177642-30def98b0963?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8QmFsaXxlbnwwfHwwfHx8MA%3D%3D')">
+<div class="tag">Bali</div>
+<div class="price">From ₹34,999 / person</div>
+<a class="btn open-itinerary" data-dest="Bali" href="#itinerary-bali">View Itinerary</a></article>
+<article class="card" style="background-image:url('https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fE1hbGRpdmVzfGVufDB8fDB8fHww')">
+<div class="tag">Maldives</div>
+<div class="price">From ₹49,499 / person</div>
+<a class="btn open-itinerary" data-dest="Maldives" href="#itinerary-maldives">View Itinerary</a></article>
+</div>
+</section>
+<section class="section" id="about">
+<h2>About Road To Trips Global LLP</h2>
+<p style="color:var(--muted)">We are a full-service travel company specialising in curated leisure tours, tailor-made itineraries and group travel. Our team handles bookings, visas, transfers and 24/7 support while you enjoy your trip.</p>
+</section>
+<section class="section" id="contact">
+<h2>Contact &amp; Custom Quote</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
+<div style="background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)">
+<h3>Get a custom quote</h3>
+<form id="contactForm">
+<div style="display:flex;gap:8px;margin-bottom:8px">
+<input name="name" placeholder="Full name" required="" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="text"/>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:8px">
+<input name="email" placeholder="Email" required="" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="email"/>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:8px">
+<input name="phone" placeholder="Phone" required="" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="tel"/>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:8px">
+<input name="destination" placeholder="Preferred destination" required="" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="text"/>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+<textarea name="message" placeholder="Tell us about your travel dates / preferences" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8"></textarea>
+</div>
+<div style="display:flex;gap:8px">
+<button class="btn" style="flex:1" type="submit">Send Request</button>
+</div>
+<div id="contactMsg" style="margin-top:10px;color:var(--muted)"></div>
+</form>
+</div>
+<div style="background:linear-gradient(180deg,#0b1a2b,#071126);border-radius:12px;padding:18px;color:#cfe7ff;box-shadow:0 6px 18px rgba(2,6,23,0.12)">
+<h3>Office</h3>
+<p>Email: info@roadtotrips.com<br/>Phone: +91 96256 61890<br/>Address: Gurgaon, Haryana</p>
+<h4 style="margin-top:12px">Why book with us?</h4>
+<ul>
+<li>Handpicked hotels &amp; vetted local guides</li>
+<li>Transparent pricing, no hidden fees</li>
+<li>24/7 emergency support</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<section class="section" id="testimonials">
+  <h2>What Our Travelers Say</h2>
+  <p style="color:var(--muted);margin-top:6px">Real experiences from happy customers.</p>
+  <div class="grid" style="margin-top:16px">
+    <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)">
+      <p>"Road To Trips made our honeymoon to Maldives unforgettable. The villa was stunning and everything was perfectly organized!"</p>
+      <strong>- Aditi & Raj, Delhi</strong>
+    </div>
+    <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)">
+      <p>"Our Himachal trip was seamless. Great hotels, safe drivers, and amazing support throughout."</p>
+      <strong>- Neha Sharma, Mumbai</strong>
+    </div>
+    <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)">
+      <p>"I booked a Bali package and everything from flights to tours was spot on. Highly recommended!"</p>
+      <strong>- Karan Mehta, Pune</strong>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" id="reviews">
+  <h2>Traveler Reviews</h2>
+  <p style="color:var(--muted);margin-top:6px">What our happy customers say</p>
+  <div class="grid" style="margin-top:16px">
+    <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)">
+      <div style="color:gold;font-size:18px;">★★★★★</div>
+      <p>"Absolutely seamless experience! From booking to return, Road To Trips handled everything flawlessly."</p>
+      <strong>- Rohan Gupta, Delhi</strong>
+    </div>
+    <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)">
+      <div style="color:gold;font-size:18px;">★★★★★</div>
+      <p>"The Bali trip was beyond our expectations. Beautiful hotels, great guides, and perfect planning!"</p>
+      <strong>- Meera & Arjun, Bangalore</strong>
+    </div>
+    <div style="background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)">
+      <div style="color:gold;font-size:18px;">★★★★☆</div>
+      <p>"I highly recommend them for family trips. Our Himachal vacation was smooth and so enjoyable."</p>
+      <strong>- Priya Sharma, Mumbai</strong>
+    </div>
+  </div>
+  <div style="margin-top:30px;text-align:center">
+    <button class="btn" style="padding:12px 24px;border-radius:30px;font-size:16px;">Submit Your Review</button>
+  </div>
+</section>
+
+
+<footer>
+<div class="footer-grid">
+<div style="flex:1;min-width:200px">
+<strong>Road To Trips Global LLP</strong>
+<p style="margin:8px 0;color:#d6efff">Explore. Relax. Repeat.</p>
+</div>
+<div style="min-width:200px">
+<strong>Quick links</strong>
+<div style="margin-top:8px;color:#d6efff">
+  <a href="index_with_logo.html">Home</a> · 
+  <a href="index_with_logo.html#dest">Destinations</a> · 
+  <a href="itineraries_with_logo.html">Itineraries</a> · 
+  <a href="index_with_logo.html#about">About Us</a> · 
+  <a href="index_with_logo.html#reviews">Reviews</a> · 
+  <a href="index_with_logo.html#contact">Contact</a>
+</div>
+<div style="margin-top:12px;">
+  <a href="https://www.instagram.com/roadtotrips?igsh=a3pwamxtb2YyNGF6" target="_blank" style="margin-right:10px;color:#E4405F;font-size:26px;">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://www.facebook.com/share/1E58RnSUqP/" target="_blank" style="margin-right:10px;color:#1877F2;font-size:26px;">
+    <i class="fab fa-facebook"></i>
+  </a>
+  <a href="https://wa.me/919625661890" target="_blank" style="color:#25D366;font-size:26px;">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+</div>
+<div style="min-width:200px">
+<strong>Follow</strong>
+<p style="margin-top:8px;color:#d6efff">Instagram · Facebook · X</p>
+</div>
+</div>
+</footer>
+<!-- Booking Modal -->
+<div aria-modal="true" class="modal" id="modal" role="dialog">
+<div class="modal-card">
+<button id="closeModal" style="float:right;background:transparent;border:0;font-size:18px">✕</button>
+<h3>Book Your Trip</h3>
+<form id="bookForm">
+<div style="margin-bottom:8px"><input name="name" placeholder="Full name" required="" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8"/></div>
+<div style="margin-bottom:8px"><input name="email" placeholder="Email" required="" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="email"/></div>
+<div style="margin-bottom:8px"><input name="phone" placeholder="Phone" required="" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8"/></div>
+<div style="margin-bottom:8px"><select name="destination" required="" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8"><option>Thailand</option><option>Dubai</option><option>Bali</option><option>Maldives</option><option>Kashmir</option></select></div>
+<div style="display:flex;gap:8px;margin-bottom:8px"><input min="1" name="adults" placeholder="Adults" required="" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="number" value="2"/><input min="0" name="children" placeholder="Children" required="" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="number" value="0"/></div>
+<div style="margin-bottom:8px"><input name="date" required="" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8" type="date"/></div>
+<div style="display:flex;gap:8px"><button class="btn" style="flex:1" type="submit">Confirm Booking</button></div>
+<div id="bookMsg" style="margin-top:8px;color:var(--muted)"></div>
+</form>
+</div>
+</div>
+<script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', ()=>{
+      const navLinks = document.querySelector('.nav-links');
+      if(navLinks.style.display==='flex') navLinks.style.display='none'; else navLinks.style.display='flex';
+      navLinks.style.flexDirection='column';
+    });
+
+    // Modal
+    const modal = document.getElementById('modal');
+    const openBook = document.getElementById('openBook');
+    const closeModal = document.getElementById('closeModal');
+    openBook.addEventListener('click', ()=> modal.classList.add('show'));
+    closeModal.addEventListener('click', ()=> modal.classList.remove('show'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('show') });
+
+    // Quick quote calculator (very simple estimate)
+    document.getElementById('quickForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const form = new FormData(this);
+      const dest = form.get('destination');
+      const days = Number(form.get('days'));
+      const base = {thailand:1500,dubai:2000,bali:2200,maldives:3500,kashmir:900}[dest]||1500;
+      const est = base * days;
+      document.getElementById('quoteResult').textContent = 'Estimated cost: ₹' + numberWithCommas(est) + ' (per person)';
+    });
+
+    // Contact form fake send
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('contactMsg').textContent = 'Thanks! We have received your request. Our agent will contact you within 24 hours.';
+      this.reset();
+    });
+
+    // Booking submit
+    document.getElementById('bookForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('bookMsg').textContent = 'Booking request received — our team will confirm availability and send invoice to your email.';
+      this.reset();
+      setTimeout(()=> modal.classList.remove('show'),1500);
+    });
+
+    // small utility
+    function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length>1){ e.preventDefault(); document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'}); }
+      })
+    });
+
+  </script>
+<div class="modal itinerary-modal" id="itinerary-kashmir"><div class="modal-card"><button class="closeModal">✕</button><h3>Kashmir Itinerary</h3><ul><li>Day 1: Arrival in Srinagar – Houseboat stay</li><li>Day 2: Gulmarg sightseeing</li><li>Day 3: Pahalgam excursion</li><li>Day 4: Local markets &amp; departure</li></ul></div></div><div class="modal itinerary-modal" id="itinerary-leh"><div class="modal-card"><button class="closeModal">✕</button><h3>Leh Itinerary</h3><ul><li>Day 1: Arrival in Leh – Rest for acclimatization</li><li>Day 2: Leh city tour &amp; monasteries</li><li>Day 3: Nubra Valley excursion</li><li>Day 4: Pangong Lake visit</li><li>Day 5: Return &amp; departure</li></ul></div></div><div class="modal itinerary-modal" id="itinerary-himachal"><div class="modal-card"><button class="closeModal">✕</button><h3>Himachal Itinerary</h3><ul><li>Day 1: Arrival in Manali – Mall Road</li><li>Day 2: Solang Valley adventure</li><li>Day 3: Rohtang Pass excursion</li><li>Day 4: Departure</li></ul></div></div><div class="modal itinerary-modal" id="itinerary-dubai"><div class="modal-card"><button class="closeModal">✕</button><h3>Dubai Itinerary</h3><ul><li>Day 1: Arrival &amp; Dhow Cruise</li><li>Day 2: City tour &amp; Burj Khalifa</li><li>Day 3: Desert Safari</li><li>Day 4: Abu Dhabi excursion</li><li>Day 5: Departure</li></ul></div></div><div class="modal itinerary-modal" id="itinerary-thailand"><div class="modal-card"><button class="closeModal">✕</button><h3>Thailand Itinerary</h3><ul><li>Day 1: Arrival in Bangkok – City tour</li><li>Day 2: Temples &amp; Floating Market</li><li>Day 3: Pattaya Coral Island trip</li><li>Day 4: Leisure day</li><li>Day 5: Departure</li></ul></div></div><div class="modal itinerary-modal" id="itinerary-bali"><div class="modal-card"><button class="closeModal">✕</button><h3>Bali Itinerary</h3><ul><li>Day 1: Arrival in Bali – Beach time</li><li>Day 2: Ubud cultural tour</li><li>Day 3: Rice terraces &amp; temples</li><li>Day 4: Water sports</li><li>Day 5: Departure</li></ul></div></div><div class="modal itinerary-modal" id="itinerary-maldives"><div class="modal-card"><button class="closeModal">✕</button><h3>Maldives Itinerary</h3><ul><li>Day 1: Arrival – Water villa check-in</li><li>Day 2: Snorkeling &amp; island hopping</li><li>Day 3: Spa &amp; leisure</li><li>Day 4: Departure</li></ul></div></div><script>
+document.querySelectorAll('.open-itinerary').forEach(btn => {
+    btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const id = this.getAttribute('href');
+        document.querySelector(id).classList.add('show');
+    });
+});
+document.querySelectorAll('.closeModal').forEach(btn => {
+    btn.addEventListener('click', function(){
+        this.closest('.modal').classList.remove('show');
+    });
+});
+document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', function(e){
+        if(e.target === modal){
+            modal.classList.remove('show');
+        }
+    });
+});
+</script>
+<script>
+window.addEventListener('scroll', function(){
+  const nav = document.querySelector('.nav');
+  if(window.scrollY > 50){
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+</script>
+
+<!-- Review Modal -->
+<div class="modal" id="reviewModal">
+  <div class="modal-card" style="max-width:500px;width:92%;background:white;color:black;">
+    <button id="closeReviewModal" style="float:right;background:transparent;border:0;font-size:18px">✕</button>
+    <h3>Submit Your Review</h3>
+    <form id="reviewForm">
+      <div style="margin-bottom:10px">
+        <input type="text" name="name" placeholder="Your Name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc">
+      </div>
+      <div style="margin-bottom:10px">
+        <label style="display:block;margin-bottom:4px">Your Rating:</label>
+        <div id="starRating" style="font-size:20px;color:gold;cursor:pointer;">☆☆☆☆☆</div>
+        <input type="hidden" name="rating" id="ratingValue" required>
+      </div>
+      <div style="margin-bottom:10px">
+        <textarea name="review" placeholder="Write your review..." required style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;height:100px"></textarea>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Submit Review</button>
+    </form>
+  </div>
+</div>
+
+
+<script>
+// Modal open/close
+const reviewModal = document.getElementById('reviewModal');
+const openReviewBtn = document.querySelector('#reviews .btn');
+const closeReviewBtn = document.getElementById('closeReviewModal');
+
+openReviewBtn.addEventListener('click', () => reviewModal.classList.add('show'));
+closeReviewBtn.addEventListener('click', () => reviewModal.classList.remove('show'));
+reviewModal.addEventListener('click', (e) => { if(e.target === reviewModal) reviewModal.classList.remove('show'); });
+
+// Star rating logic
+const starsEl = document.getElementById('starRating');
+let currentRating = 0;
+starsEl.addEventListener('click', (e) => {
+  if(e.target.textContent){
+    const starIndex = Array.from(starsEl.textContent).indexOf(e.target.textContent);
+  }
+});
+starsEl.addEventListener('mousemove', (e) => {});
+
+let stars = starsEl.textContent.split('');
+starsEl.innerHTML = '';
+stars.forEach((star, index) => {
+  const span = document.createElement('span');
+  span.textContent = '☆';
+  span.addEventListener('click', () => {
+    currentRating = index + 1;
+    document.getElementById('ratingValue').value = currentRating;
+    updateStars();
+  });
+  starsEl.appendChild(span);
+});
+function updateStars(){
+  starsEl.querySelectorAll('span').forEach((star, idx) => {
+    star.textContent = idx < currentRating ? '★' : '☆';
+  });
+}
+
+// Form submission
+document.getElementById('reviewForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = this.name.value;
+  const rating = this.rating.value;
+  const reviewText = this.review.value;
+  if(!rating){
+    alert('Please select a rating');
+    return;
+  }
+  const reviewGrid = document.querySelector('#reviews .grid');
+  const reviewCard = document.createElement('div');
+  reviewCard.style.background = 'white';
+  reviewCard.style.borderRadius = '12px';
+  reviewCard.style.padding = '18px';
+  reviewCard.style.boxShadow = '0 6px 18px rgba(2,6,23,0.06)';
+  reviewCard.innerHTML = '<div style="color:gold;font-size:18px;">' + '★'.repeat(rating) + '☆'.repeat(5-rating) + '</div>' +
+                         '<p>"' + reviewText + '"</p>' +
+                         '<strong>- ' + name + '</strong>';
+  reviewGrid.appendChild(reviewCard);
+  this.reset();
+  currentRating = 0;
+  updateStars();
+  reviewModal.classList.remove('show');
+});
+</script>
+
+</body>
+
+</html>
